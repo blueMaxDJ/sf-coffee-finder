@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SF Brew Index — Best Coffee Shops in San Francisco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">☕</div>
+        <div>
+          <h1>SF Brew Index</h1>
+          <p class="subtitle">Multi-source San Francisco coffee finder — Yelp, Google, Eater, Sprudge, Reddit &amp; SF Open Data</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="weather-pill" class="weather-pill" title="Live San Francisco weather &amp; drink pairing">
+          <span class="weather-dot"></span>
+          <span id="weather-text">Loading SF weather…</span>
+        </div>
+        <button id="open-discover-btn" class="btn btn-secondary" type="button">
+          + Discover Any SF Cafe
+        </button>
+        <button id="sync-sources-btn" class="btn btn-primary" type="button">
+          ↻ Live Sync Sources
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-bar">
+    <div class="controls-inner">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search shops, neighborhoods, or signature drinks (e.g., Snowy Plover, Gesha, Mission)…"
+            autocomplete="off"
+          />
+        </div>
+
+        <select id="neighborhood-select" aria-label="Filter by neighborhood">
+          <option value="all">All SF Neighborhoods</option>
+        </select>
+
+        <div class="chip-group" role="group" aria-label="Amenity filters">
+          <button class="filter-chip" data-filter="wifi" type="button">Wi-Fi</button>
+          <button class="filter-chip" data-filter="laptop" type="button">Laptop Friendly</button>
+          <button class="filter-chip" data-filter="roaster" type="button">In-House Roaster</button>
+          <button class="filter-chip" data-filter="pour_over" type="button">Pour-Over</button>
+          <button class="filter-chip" data-filter="outdoor" type="button">Outdoor</button>
+        </div>
+      </div>
+
+      <div class="ranking-row">
+        <div class="preset-group" role="group" aria-label="Ranking presets">
+          <span class="ranking-label">Rank by:</span>
+          <button class="preset-btn active" data-preset="balanced" type="button">Balanced Index</button>
+          <button class="preset-btn" data-preset="purist" type="button">Coffee Purist</button>
+          <button class="preset-btn" data-preset="crowd" type="button">Crowd Favorites (Google + Yelp)</button>
+          <button class="preset-btn" data-preset="workspace" type="button">Laptop &amp; Study</button>
+          <button class="preset-btn" data-preset="hidden_gems" type="button">Hidden Gems</button>
+        </div>
+
+        <div class="tuner-actions">
+          <button id="toggle-weights-btn" class="btn btn-ghost" type="button">
+            ⚙ Tune Weights
+          </button>
+          <button id="open-sources-btn" class="btn btn-ghost" type="button">
+            🔌 Data Sources
+          </button>
+        </div>
+      </div>
+
+      <div id="weights-panel" class="weights-panel hidden">
+        <div class="weights-grid">
+          <label class="weight-control">
+            <span>Google Reviews <strong id="w-val-google">28%</strong></span>
+            <input type="range" min="0" max="60" value="28" data-weight="google" />
+          </label>
+          <label class="weight-control">
+            <span>Yelp Reviews <strong id="w-val-yelp">24%</strong></span>
+            <input type="range" min="0" max="60" value="24" data-weight="yelp" />
+          </label>
+          <label class="weight-control">
+            <span>Editorial (Eater / Sprudge) <strong id="w-val-editorial">18%</strong></span>
+            <input type="range" min="0" max="60" value="18" data-weight="editorial" />
+          </label>
+          <label class="weight-control">
+            <span>Reddit (r/AskSF) <strong id="w-val-reddit">16%</strong></span>
+            <input type="range" min="0" max="60" value="16" data-weight="reddit" />
+          </label>
+          <label class="weight-control">
+            <span>Espresso &amp; Craft <strong id="w-val-craft">14%</strong></span>
+            <input type="range" min="0" max="60" value="14" data-weight="craft" />
+          </label>
+        </div>
+        <p class="weights-note">
+          Google &amp; Yelp scores use Bayesian volume damping so high review counts carry statistical confidence (disabled in Hidden Gems mode).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="list-column">
+      <div class="list-meta-bar">
+        <div>
+          <span id="results-summary">Loading San Francisco coffee shops…</span>
+          <span id="weather-pairing-inline" class="pairing-inline"></span>
+        </div>
+        <div id="compare-pill-wrap" class="hidden">
+          <button id="open-compare-btn" class="btn btn-accent-sm" type="button">
+            Compare (<span id="compare-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="shop-list" class="shop-list" aria-live="polite"></div>
+    </section>
+
+    <aside class="map-column">
+      <div class="map-card">
+        <div class="map-toolbar">
+          <span class="map-title">San Francisco Coffee Map</span>
+          <div class="map-zoom-btns">
+            <button class="zoom-chip" data-center="37.772,-122.442,12" type="button">All SF</button>
+            <button class="zoom-chip" data-center="37.761,-122.421,14" type="button">Mission</button>
+            <button class="zoom-chip" data-center="37.783,-122.404,14" type="button">SoMa / FiDi</button>
+            <button class="zoom-chip" data-center="37.760,-122.482,13" type="button">Sunset / Park</button>
+            <button class="zoom-chip" data-center="37.796,-122.415,14" type="button">North Beach / Polk</button>
+          </div>
+        </div>
+        <div id="sf-map" class="sf-map"></div>
+        <div class="map-legend">
+          <span><i class="dot dot-top"></i> Top 3</span>
+          <span><i class="dot dot-mid"></i> Top 10</span>
+          <span><i class="dot dot-other"></i> Ranked</span>
+          <span><i class="dot dot-live"></i> Live Discovered</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Shop Detail Modal / Drawer -->
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-sheet detail-sheet">
+      <button class="modal-close" id="close-detail-btn" type="button" aria-label="Close details">✕</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Live Discover Modal -->
+  <div id="discover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="discover-title">
+    <div class="modal-sheet small-sheet">
+      <button class="modal-close" id="close-discover-btn" type="button" aria-label="Close discover">✕</button>
+      <h2 id="discover-title">Discover Any SF Coffee Shop Live</h2>
+      <p class="modal-desc">
+        Search San Francisco's live Business Registry (DataSF), OpenStreetMap Nominatim, and configured Yelp/Google Places APIs to locate and pin additional cafes onto the map.
+      </p>
+      <form id="discover-form" class="discover-form">
+        <input id="discover-input" type="text" placeholder="e.g., Tartine Manufactory, Philz, Excelsior Coffee, Mazarine…" required />
+        <button class="btn btn-primary" type="submit">Search Live</button>
+      </form>
+      <div id="discover-status" class="discover-status"></div>
+      <div id="discover-results" class="discover-results"></div>
+    </div>
+  </div>
+
+  <!-- Data Sources & Optional API Keys Modal -->
+  <div id="sources-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sources-title">
+    <div class="modal-sheet small-sheet">
+      <button class="modal-close" id="close-sources-btn" type="button" aria-label="Close data sources">✕</button>
+      <h2 id="sources-title">Data Sources &amp; Live API Connectors</h2>
+      <p class="modal-desc">
+        SF Brew Index combines a verified multi-source baseline with live public APIs (SF Open Data &amp; Open-Meteo). Optionally add Yelp Fusion or Google Places keys for live star-count refreshes in this session.
+      </p>
+      <div id="sources-telemetry" class="sources-telemetry"></div>
+      <form id="keys-form" class="keys-form">
+        <label>
+          <span>Yelp Fusion API Key (optional)</span>
+          <input id="yelp-key-input" type="password" placeholder="Paste YELP_API_KEY to enable live Yelp sync" autocomplete="off" />
+        </label>
+        <label>
+          <span>Google Places API Key (optional)</span>
+          <input id="google-key-input" type="password" placeholder="Paste GOOGLE_PLACES_API_KEY to enable live Google sync" autocomplete="off" />
+        </label>
+        <button class="btn btn-primary" type="submit">Save Session Keys &amp; Sync</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compare-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+    <div class="modal-sheet detail-sheet">
+      <button class="modal-close" id="close-compare-btn" type="button" aria-label="Close comparison">✕</button>
+      <h2 id="compare-title">Side-by-Side Coffee Shop Comparison</h2>
+      <div id="compare-content"></div>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
