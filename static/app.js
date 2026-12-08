@@ -1,7 +1,48 @@
 (() => {
+  const STATIC_PRESETS = {
+    balanced: {
+      label: "SF Brew Index (Balanced)",
+      description: "Balances Google & Yelp Bayesian scores, Eater/Sprudge editorial acclaim, Reddit buzz, and craft.",
+      weights: { google: 28, yelp: 24, editorial: 18, reddit: 16, craft: 14 },
+      hidden_gem_boost: false,
+      workspace_boost: false,
+    },
+    purist: {
+      label: "Coffee Purist",
+      description: "Prioritizes espresso & pour-over craft, editorial pedigree, and r/espresso / r/AskSF consensus.",
+      weights: { google: 14, yelp: 10, editorial: 26, reddit: 20, craft: 30 },
+      hidden_gem_boost: false,
+      workspace_boost: false,
+    },
+    crowd: {
+      label: "Crowd Favorites",
+      description: "Driven heavily by verified Google & Yelp star ratings weighted by review volume.",
+      weights: { google: 45, yelp: 43, editorial: 5, reddit: 5, craft: 2 },
+      hidden_gem_boost: false,
+      workspace_boost: false,
+    },
+    workspace: {
+      label: "Laptop & Study Friendly",
+      description: "Rewards shops with Wi-Fi, seating, and laptop-friendly vibes alongside strong ratings.",
+      weights: { google: 30, yelp: 28, editorial: 12, reddit: 15, craft: 15 },
+      hidden_gem_boost: false,
+      workspace_boost: true,
+    },
+    hidden_gems: {
+      label: "Hidden Gems",
+      description: "Surfaces high-rated neighborhood favorites without penalizing lower review counts.",
+      weights: { google: 26, yelp: 24, editorial: 14, reddit: 20, craft: 16 },
+      hidden_gem_boost: true,
+      workspace_boost: false,
+    },
+  };
+
   const state = {
+    staticMode: null, // null = probing, true = GitHub Pages / static, false = Python backend
+    rawShops: [],
     shops: [],
-    presets: {},
+    totalCount: 0,
+    presets: STATIC_PRESETS,
     preset: "balanced",
     customWeights: null,
     filters: {
@@ -68,6 +109,226 @@
     return Number(val).toLocaleString();
   }
 
+  // --- Client-side Bayesian Ranking Engine (used in static / GitHub Pages mode) ---
+  function starTo100(rating) {
+    const clamped = Math.max(1.0, Math.min(5.0, Number(rating)));
+    if (clamped >= 4.0) return 72.0 + (clamped - 4.0) * 28.0;
+    if (clamped >= 3.0) return 40.0 + (clamped - 3.0) * 32.0;
+    return Math.max(0.0, (clamped - 1.0) * 20.0);
+  }
+
+  function bayesianRatingScore(rating, reviews, priorMean = 4.35, minVotes = 260, hiddenGemBoost = false) {
+    if (rating == null || rating <= 0) return 62.0;
+    const count = Math.max(0, Math.trunc(reviews || 0));
+    if (hiddenGemBoost) {
+      const m = 60;
+      const adj = (count / (count + m)) * rating + (m / (count + m)) * priorMean;
+      let base = starTo100(adj);
+      if (count >= 40 && count <= 850 && rating >= 4.55) {
+        base = Math.min(100.0, base + 4.5);
+      }
+      return Math.round(base * 100) / 100;
+    }
+    const adj = (count / (count + minVotes)) * rating + (minVotes / (count + minVotes)) * priorMean;
+    const bonus = Math.min(2.5, (count / 1500.0) * 2.5);
+    return Math.round(Math.min(100.0, starTo100(adj) + bonus) * 100) / 100;
+  }
+
+  function normalizeWeights(rawWeights) {
+    const keys = ["google", "yelp", "editorial", "reddit", "craft"];
+    const def = STATIC_PRESETS.balanced.weights;
+    const src = rawWeights || def;
+    const cleaned = {};
+    let total = 0;
+    keys.forEach((k) => {
+      const v = Math.max(0, Number(src[k] ?? def[k]));
+      cleaned[k] = v;
+      total += v;
+    });
+    const out = {};
+    keys.forEach((k) => {
+      out[k] = total > 0 ? cleaned[k] / total : def[k] / 100.0;
+    });
+    return out;
+  }
+
+  function rankShopsClient(shops, weights, preset) {
+    const cfg = STATIC_PRESETS[preset] || STATIC_PRESETS.balanced;
+    const w = normalizeWeights(weights || cfg.weights);
+    const hiddenGem = Boolean(cfg.hidden_gem_boost);
+    const workspaceMode = Boolean(cfg.workspace_boost);
+
+    const ranked = shops.map((shop) => {
+      const r = shop.ratings || {};
+      const sig = shop.signals || {};
+      const am = shop.amenities || {};
+      const live = shop.live_enrichment || {};
+
+      const gScore = bayesianRatingScore(r.google_rating, r.google_reviews, 4.45, 240, hiddenGem);
+      const yScore = bayesianRatingScore(r.yelp_rating, r.yelp_reviews, 4.25, 240, hiddenGem);
+      const edScore = Number(sig.editorial_score ?? 70);
+      const rdScore = Number(sig.reddit_score ?? 70);
+      const crScore = Number(sig.craft_score ?? 75);
+
+      const rawTotal = w.google * gScore + w.yelp * yScore + w.editorial * edScore + w.reddit * rdScore + w.craft * crScore;
+      let bonus = 0;
+      if (workspaceMode) {
+        if (am.wifi) bonus += 5;
+        if (am.laptop_friendly) bonus += 5;
+        if (!am.wifi && !am.laptop_friendly) bonus -= 9;
+      }
+      if (typeof live.inspection_score === "number" && live.inspection_score >= 90) {
+        bonus += 0.8;
+      }
+      const finalScore = Math.round(Math.max(0, Math.min(99.9, rawTotal + bonus)) * 10) / 10;
+      let tier = "Neighborhood Gem";
+      if (shop.discovered) tier = "Live Discovered";
+      else if (finalScore >= 90.0) tier = "SF Icon";
+      else if (finalScore >= 86.0) tier = "Standout";
+
+      return {
+        ...shop,
+        computed_score: finalScore,
+        tier,
+        score_breakdown: {
+          google: Math.round(gScore * 10) / 10,
+          yelp: Math.round(yScore * 10) / 10,
+          editorial: Math.round(edScore * 10) / 10,
+          reddit: Math.round(rdScore * 10) / 10,
+          craft: Math.round(crScore * 10) / 10,
+          workspace_bonus: Math.round(bonus * 10) / 10,
+        },
+      };
+    });
+
+    ranked.sort((a, b) => {
+      if (b.computed_score !== a.computed_score) return b.computed_score - a.computed_score;
+      const grDiff = (b.ratings?.google_rating || 0) - (a.ratings?.google_rating || 0);
+      if (grDiff !== 0) return grDiff;
+      return (b.ratings?.google_reviews || 0) - (a.ratings?.google_reviews || 0);
+    });
+    ranked.forEach((s, idx) => {
+      s.rank = idx + 1;
+    });
+    return ranked;
+  }
+
+  function filterShopsClient(shops) {
+    const q = state.filters.q.trim().toLowerCase();
+    const nb = state.filters.neighborhood.trim().toLowerCase();
+    return shops.filter((s) => {
+      if (nb && nb !== "all" && !(s.neighborhood || "").toLowerCase().includes(nb)) return false;
+      const am = s.amenities || {};
+      if (state.filters.wifi && !am.wifi) return false;
+      if (state.filters.laptop && !am.laptop_friendly) return false;
+      if (state.filters.roaster && !am.in_house_roaster) return false;
+      if (state.filters.pour_over && !am.pour_over) return false;
+      if (state.filters.outdoor && !am.outdoor_seating) return false;
+      if (q) {
+        const hay = [
+          s.name,
+          s.branch,
+          s.neighborhood,
+          s.address,
+          s.roast_profile,
+          s.summary,
+          ...(s.signature_drinks || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  async function fetchStaticWeather() {
+    const started = performance.now();
+    try {
+      const url =
+        "https://api.open-meteo.com/v1/forecast?latitude=37.7749&longitude=-122.4194&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,cloud_cover&temperature_unit=fahrenheit&wind_speed_unit=mph";
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const cur = data.current || {};
+      const temp = Number(cur.temperature_2m ?? 60);
+      const cloud = Number(cur.cloud_cover ?? 25);
+      const code = Number(cur.weather_code ?? 0);
+      let badge = "Mild SF Breeze";
+      let suggestion = "Walk-and-sip weather — grab a Gibraltar at Ritual or a Pandan Aerocano at Paper Son.";
+      if (code >= 51) {
+        badge = "Rainy SF Day";
+        suggestion = "Warm up with a Velvet Cappuccino at Linea Caffe or a Snowy Plover indoors in Sunset.";
+      } else if (cloud >= 65 || temp <= 58) {
+        badge = "Karl the Fog / Crisp Air";
+        suggestion = "Classic fog weather — try a hot Cocoa Cappuccino at The Coffee Movement or a single-origin pour-over at Saint Frank.";
+      } else if (temp >= 72) {
+        badge = "Sunny SF";
+        suggestion = "Bright SF sunshine — ideal for an Espresso Tonic at Saint Frank, Cool Hunter at SPRO, or iced Snowy Plover at Andytown.";
+      }
+      return {
+        status: "ok",
+        source: "Open-Meteo Live",
+        temp_f: Math.round(temp * 10) / 10,
+        badge,
+        suggestion,
+        latency_ms: Math.round(performance.now() - started),
+      };
+    } catch (err) {
+      return { status: "error", source: "Open-Meteo Live", error: err.message, latency_ms: Math.round(performance.now() - started) };
+    }
+  }
+
+  async function discoverStaticNominatim(query) {
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query + " coffee San Francisco CA")}&format=json&addressdetails=1&limit=6`;
+    const resp = await fetch(url);
+    if (!resp.ok) return [];
+    const rows = await resp.json();
+    const existingNames = new Set(state.rawShops.map((s) => s.name.toLowerCase()));
+    const results = [];
+    for (const row of rows) {
+      const lat = Number(row.lat);
+      const lon = Number(row.lon);
+      if (!(lat >= 37.7 && lat <= 37.835 && lon >= -122.52 && lon <= -122.35)) continue;
+      const addrObj = row.address || {};
+      const street = [addrObj.house_number, addrObj.road].filter(Boolean).join(" ") || (row.display_name || "").split(",")[0];
+      const fullAddr = `${street}, San Francisco, CA ${addrObj.postcode || "94103"}`;
+      const name = row.name || street;
+      if (existingNames.has(name.toLowerCase())) continue;
+      existingNames.add(name.toLowerCase());
+      const nb = addrObj.neighbourhood || addrObj.suburb || "San Francisco";
+      results.push({
+        id: `osm-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Math.abs(Math.round(lat * 10000))}`,
+        name,
+        branch: nb,
+        neighborhood: nb,
+        address: fullAddr,
+        lat,
+        lon,
+        website: "",
+        hours: "Check shop website / Google Maps",
+        price: "$$",
+        roaster_type: "OpenStreetMap Live Discovery",
+        roast_profile: "Discovered live via OpenStreetMap Nominatim",
+        signature_drinks: ["Espresso", "Pour-Over"],
+        amenities: { wifi: true, laptop_friendly: true, in_house_roaster: false, pour_over: true, outdoor_seating: false, pastries: true },
+        ratings: { google_rating: null, google_reviews: 0, yelp_rating: null, yelp_reviews: 0 },
+        signals: {
+          editorial_score: 68,
+          reddit_score: 70,
+          craft_score: 74,
+          editorial_sources: [{ name: "OpenStreetMap Live", note: `Discovered live for '${query}'.` }],
+          reddit_mentions: [],
+        },
+        pros: ["Located live in San Francisco via OpenStreetMap Nominatim"],
+        cons: ["Static GitHub Pages mode: open Google Maps / Yelp links below for live user stars"],
+        summary: `Live-discovered San Francisco cafe at ${fullAddr} matching '${query}'.`,
+        discovered: true,
+      });
+    }
+    return results;
+  }
+
   function initMap() {
     if (typeof window.L === "undefined") {
       document.getElementById("sf-map").innerHTML =
@@ -76,7 +337,7 @@
     }
     const map = L.map("sf-map", { zoomControl: true }).setView([37.772, -122.442], 12);
     L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
       maxZoom: 19,
     }).addTo(map);
     state.map = map;
@@ -156,7 +417,7 @@
       els.shopList.innerHTML = `
         <div class="empty-state">
           <h3>No matching SF coffee shops</h3>
-          <p>Try clearing a filter chip or use <strong>+ Discover Any SF Cafe</strong> to search live across SF Open Data &amp; OpenStreetMap.</p>
+          <p>Try clearing a filter chip or use <strong>+ Discover Any SF Cafe</strong> to search live via OpenStreetMap Nominatim.</p>
         </div>
       `;
       return;
@@ -182,7 +443,7 @@
         if (am.outdoor_seating) amenityTags.push("Outdoor");
 
         const liveBadge = live.inspection_score
-          ? `<span class="rating-badge verified" title="Live SF Dept of Public Health Score">DPH ${live.inspection_score}/100 ✓</span>`
+          ? `<span class="rating-badge verified" title="SF Dept of Public Health Inspection Score">DPH ${live.inspection_score}/100 ✓</span>`
           : live.datasf_registered
           ? `<span class="rating-badge verified" title="Verified Active in SF Business Registry">SF Registered ✓</span>`
           : "";
@@ -349,7 +610,7 @@
         <a class="btn btn-primary" href="${gMapsUrl}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
         <a class="btn btn-ghost" href="${yelpUrl}" target="_blank" rel="noopener">View on Yelp ↗</a>
         ${shop.website ? `<a class="btn btn-ghost" href="${esc(shop.website)}" target="_blank" rel="noopener">Official Website ↗</a>` : ""}
-        ${shop.website ? `<button id="probe-site-btn" class="btn btn-ghost" type="button">🔍 Probe Live Website</button>` : ""}
+        ${shop.website && !state.staticMode ? `<button id="probe-site-btn" class="btn btn-ghost" type="button">🔍 Probe Live Website</button>` : ""}
       </div>
       <div id="probe-output" class="discover-status"></div>
     `;
@@ -387,9 +648,7 @@
     if (idx >= 0) {
       state.compareIds.splice(idx, 1);
     } else {
-      if (state.compareIds.length >= 3) {
-        state.compareIds.shift();
-      }
+      if (state.compareIds.length >= 3) state.compareIds.shift();
       state.compareIds.push(shopId);
     }
     els.compareCount.textContent = String(state.compareIds.length);
@@ -459,30 +718,101 @@
         `;
       })
       .join("");
+    if (state.staticMode) {
+      els.keysForm.classList.add("hidden");
+    } else {
+      els.keysForm.classList.remove("hidden");
+    }
+  }
+
+  async function detectMode() {
+    if (state.staticMode !== null) return state.staticMode;
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 1200);
+      const res = await fetch("./api/health", { signal: ctrl.signal });
+      clearTimeout(timer);
+      state.staticMode = !res.ok;
+    } catch {
+      state.staticMode = true;
+    }
+    return state.staticMode;
   }
 
   async function loadShops() {
-    const params = new URLSearchParams();
-    params.set("preset", state.preset);
-    if (state.filters.q) params.set("q", state.filters.q);
-    if (state.filters.neighborhood !== "all") params.set("neighborhood", state.filters.neighborhood);
-    ["wifi", "laptop", "roaster", "pour_over", "outdoor"].forEach((k) => {
-      if (state.filters[k]) params.set(k, "true");
-    });
-    if (state.customWeights) {
-      Object.entries(state.customWeights).forEach(([k, v]) => params.set(`w_${k}`, String(v)));
+    const isStatic = await detectMode();
+
+    if (!isStatic) {
+      const params = new URLSearchParams();
+      params.set("preset", state.preset);
+      if (state.filters.q) params.set("q", state.filters.q);
+      if (state.filters.neighborhood !== "all") params.set("neighborhood", state.filters.neighborhood);
+      ["wifi", "laptop", "roaster", "pour_over", "outdoor"].forEach((k) => {
+        if (state.filters[k]) params.set(k, "true");
+      });
+      if (state.customWeights) {
+        Object.entries(state.customWeights).forEach(([k, v]) => params.set(`w_${k}`, String(v)));
+      }
+
+      const res = await fetch(`/api/shops?${params.toString()}`);
+      const data = await res.json();
+      state.shops = data.shops || [];
+      state.totalCount = data.total_shops || state.shops.length;
+      state.presets = data.presets || STATIC_PRESETS;
+      state.weather = data.weather;
+      state.lastRefresh = data.last_refresh;
+
+      renderWeather();
+      renderNeighborhoods(data.neighborhoods || []);
+      renderShopList(state.totalCount);
+      updateMapMarkers();
+      renderTelemetry();
+      return;
     }
 
-    const res = await fetch(`/api/shops?${params.toString()}`);
-    const data = await res.json();
-    state.shops = data.shops || [];
-    state.totalCount = data.total_shops || state.shops.length;
-    state.presets = data.presets || {};
-    state.weather = data.weather;
-    state.lastRefresh = data.last_refresh;
+    // Static GitHub Pages mode
+    if (state.rawShops.length === 0) {
+      const res = await fetch("./data/shops.json");
+      state.rawShops = await res.json();
+      state.weather = await fetchStaticWeather();
+      const verifiedCount = state.rawShops.filter((s) => s.live_enrichment && (s.live_enrichment.datasf_registered || s.live_enrichment.inspection_score)).length;
+      state.lastRefresh = {
+        sources: [
+          {
+            source: "Open-Meteo SF Weather",
+            status: state.weather.status,
+            detail: state.weather.status === "ok" ? `${state.weather.temp_f}°F — ${state.weather.badge}` : state.weather.error,
+            latency_ms: state.weather.latency_ms,
+          },
+          {
+            source: "OpenStreetMap Nominatim",
+            status: "ok",
+            detail: "Live browser-side SF cafe discovery enabled",
+            latency_ms: 0,
+          },
+          {
+            source: "SF Open Data (DataSF Snapshot)",
+            status: "ok",
+            detail: `${verifiedCount} shops pre-verified from City of SF Registry & DPH`,
+            latency_ms: 0,
+          },
+          {
+            source: "Yelp / Google Live Keys",
+            status: "standby",
+            detail: "Static GitHub Pages hosting uses the researched multi-source baseline (run Python backend for server-side API keys).",
+            latency_ms: 0,
+          },
+        ],
+      };
+    }
+
+    const ranked = rankShopsClient(state.rawShops, state.customWeights, state.preset);
+    state.totalCount = ranked.length;
+    state.shops = filterShopsClient(ranked);
+    const neighborhoods = [...new Set(state.rawShops.map((s) => s.neighborhood || "San Francisco"))].sort();
 
     renderWeather();
-    renderNeighborhoods(data.neighborhoods || []);
+    renderNeighborhoods(neighborhoods);
     renderShopList(state.totalCount);
     updateMapMarkers();
     renderTelemetry();
@@ -538,10 +868,10 @@
       els.weightsPanel.classList.toggle("hidden");
     });
 
-    document.querySelectorAll('input[data-weight]').forEach((slider) => {
+    document.querySelectorAll("input[data-weight]").forEach((slider) => {
       slider.addEventListener("input", () => {
         const weights = {};
-        document.querySelectorAll('input[data-weight]').forEach((s) => {
+        document.querySelectorAll("input[data-weight]").forEach((s) => {
           const k = s.dataset.weight;
           weights[k] = Number(s.value);
           const lbl = document.getElementById(`w-val-${k}`);
@@ -577,11 +907,25 @@
       els.syncSourcesBtn.disabled = true;
       els.syncSourcesBtn.textContent = "↻ Syncing Live…";
       try {
-        const res = await fetch(`/api/refresh?preset=${encodeURIComponent(state.preset)}`, { method: "POST" });
-        const data = await res.json();
-        state.lastRefresh = data.report;
-        state.weather = data.report?.weather;
-        await loadShops();
+        if (state.staticMode) {
+          state.weather = await fetchStaticWeather();
+          if (state.lastRefresh?.sources?.[0]) {
+            state.lastRefresh.sources[0] = {
+              source: "Open-Meteo SF Weather",
+              status: state.weather.status,
+              detail: state.weather.status === "ok" ? `${state.weather.temp_f}°F — ${state.weather.badge}` : state.weather.error,
+              latency_ms: state.weather.latency_ms,
+            };
+          }
+          renderWeather();
+          renderTelemetry();
+        } else {
+          const res = await fetch(`/api/refresh?preset=${encodeURIComponent(state.preset)}`, { method: "POST" });
+          const data = await res.json();
+          state.lastRefresh = data.report;
+          state.weather = data.report?.weather;
+          await loadShops();
+        }
         els.sourcesModal.classList.remove("hidden");
       } finally {
         els.syncSourcesBtn.disabled = false;
@@ -605,21 +949,32 @@
       e.preventDefault();
       const query = els.discoverInput.value.trim();
       if (!query) return;
-      els.discoverStatus.textContent = "Searching SF Open Data (DataSF), OpenStreetMap Nominatim, and configured APIs…";
+      els.discoverStatus.textContent = state.staticMode
+        ? "Searching OpenStreetMap Nominatim live for San Francisco cafes…"
+        : "Searching SF Open Data (DataSF), OpenStreetMap Nominatim, and configured APIs…";
       els.discoverResults.innerHTML = "";
       try {
-        const res = await fetch("/api/discover", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query }),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          els.discoverStatus.textContent = data.error || "Search failed.";
-          return;
+        let results = [];
+        let checked = [];
+        if (state.staticMode) {
+          checked = ["OpenStreetMap Nominatim"];
+          results = await discoverStaticNominatim(query);
+        } else {
+          const res = await fetch("/api/discover", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            els.discoverStatus.textContent = data.error || "Search failed.";
+            return;
+          }
+          results = data.results || [];
+          checked = data.sources_checked || [];
         }
-        const results = data.results || [];
-        els.discoverStatus.textContent = `Checked ${(data.sources_checked || []).join(", ") || "live sources"} — found ${results.length} new SF spot(s).`;
+
+        els.discoverStatus.textContent = `Checked ${checked.join(", ") || "live sources"} — found ${results.length} new SF spot(s).`;
         if (results.length === 0) {
           els.discoverResults.innerHTML = '<div class="discover-item">No additional SF cafes found (or already on the board!).</div>';
           return;
@@ -644,11 +999,17 @@
             const shop = results[Number(btn.dataset.addIdx)];
             btn.disabled = true;
             btn.textContent = "Adding…";
-            await fetch("/api/shops/add", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(shop),
-            });
+            if (state.staticMode) {
+              if (!state.rawShops.some((s) => s.id === shop.id)) {
+                state.rawShops.push(shop);
+              }
+            } else {
+              await fetch("/api/shops/add", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(shop),
+              });
+            }
             btn.textContent = "✓ Added";
             await loadShops();
             selectShop(shop.id, true);
@@ -661,6 +1022,7 @@
 
     els.keysForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (state.staticMode) return;
       const yelpKey = document.getElementById("yelp-key-input").value.trim();
       const googleKey = document.getElementById("google-key-input").value.trim();
       await fetch("/api/config/keys", {
@@ -672,7 +1034,6 @@
       await loadShops();
     });
 
-    // Modal closers
     [
       ["close-detail-btn", els.detailModal],
       ["close-discover-btn", els.discoverModal],

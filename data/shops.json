@@ -12,7 +12,12 @@
     "price": "$$",
     "roaster_type": "Multi-Roaster",
     "roast_profile": "Light to Medium (Rotating Global Roasters)",
-    "signature_drinks": ["Cocoa Cappuccino", "Coffee Cream Soda", "Seasonal Tasting Flight", "Piccolo"],
+    "signature_drinks": [
+      "Cocoa Cappuccino",
+      "Coffee Cream Soda",
+      "Seasonal Tasting Flight",
+      "Piccolo"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -32,12 +37,24 @@
       "reddit_score": 97,
       "craft_score": 98,
       "editorial_sources": [
-        {"name": "Eater SF", "note": "Highlighted for precision espresso, rotating global roasters, and curated tasting flights."},
-        {"name": "The Bold Italic", "note": "Started as an intimate garage project; now a premier SF multi-roaster bar."}
+        {
+          "name": "Eater SF",
+          "note": "Highlighted for precision espresso, rotating global roasters, and curated tasting flights."
+        },
+        {
+          "name": "The Bold Italic",
+          "note": "Started as an intimate garage project; now a premier SF multi-roaster bar."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/AskSF", "quote": "Frequently crowned by locals as one of the absolute best spots for precise espresso, piccolos, and Coffee Cream Soda."},
-        {"sub": "r/sanfrancisco", "quote": "Expect weekend lines, but the quality-to-price ratio and barista hospitality are stellar."}
+        {
+          "sub": "r/AskSF",
+          "quote": "Frequently crowned by locals as one of the absolute best spots for precise espresso, piccolos, and Coffee Cream Soda."
+        },
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Expect weekend lines, but the quality-to-price ratio and barista hospitality are stellar."
+        }
       ]
     },
     "pros": [
@@ -49,7 +66,15 @@
       "Standing-room-only counter with no indoor seating or Wi-Fi",
       "Weekend morning lines can stretch down Washington St"
     ],
-    "summary": "A precision-focused multi-roaster espresso bar where Chinatown meets Nob Hill, beloved across Google, Yelp, Eater SF, and Reddit for its Cocoa Cappuccino, tasting flights, and warm hospitality."
+    "summary": "A precision-focused multi-roaster espresso bar where Chinatown meets Nob Hill, beloved across Google, Yelp, Eater SF, and Reddit for its Cocoa Cappuccino, tasting flights, and warm hospitality.",
+    "live_enrichment": {
+      "datasf_registered": true,
+      "datasf_dba": "The Coffee Movement",
+      "registered_since": "2025-10-01",
+      "sf_district": "Chinatown",
+      "inspection_score": 96,
+      "inspection_date": "2019-03-19"
+    }
   },
   {
     "id": "the-coffee-movement-richmond",
@@ -64,7 +89,12 @@
     "price": "$$",
     "roaster_type": "Multi-Roaster",
     "roast_profile": "Light to Medium (Rotating Global Roasters)",
-    "signature_drinks": ["Specialty Tasting Flight", "Matcha Latte", "Chai Latte", "Orange Creamsicle Seasonal"],
+    "signature_drinks": [
+      "Specialty Tasting Flight",
+      "Matcha Latte",
+      "Chai Latte",
+      "Orange Creamsicle Seasonal"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -84,10 +114,16 @@
       "reddit_score": 96,
       "craft_score": 97,
       "editorial_sources": [
-        {"name": "Eater SF", "note": "Praised for bringing elite multi-roaster flights and espresso craft to Balboa St."}
+        {
+          "name": "Eater SF",
+          "note": "Praised for bringing elite multi-roaster flights and espresso craft to Balboa St."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/AskSF", "quote": "Larger space than Chinatown with indoor seating, stellar cappuccinos, and thoughtful seasonal menus."}
+        {
+          "sub": "r/AskSF",
+          "quote": "Larger space than Chinatown with indoor seating, stellar cappuccinos, and thoughtful seasonal menus."
+        }
       ]
     },
     "pros": [
@@ -108,13 +144,17 @@
     "neighborhood": "Outer Sunset",
     "address": "3655 Lawton St, San Francisco, CA 94122",
     "lat": 37.7567163,
-    "lon": -122.5023180,
+    "lon": -122.502318,
     "website": "https://www.andytownsf.com",
     "hours": "Daily 7:00 AM – 4:00 PM",
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Light-Medium Coastal Roasts",
-    "signature_drinks": ["The Snowy Plover", "Soda Bread & Irish Pastries", "Single-Origin Pour-Over"],
+    "signature_drinks": [
+      "The Snowy Plover",
+      "Soda Bread & Irish Pastries",
+      "Single-Origin Pour-Over"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -134,11 +174,20 @@
       "reddit_score": 93,
       "craft_score": 93,
       "editorial_sources": [
-        {"name": "Eater SF", "note": "Essential Sunset coffee fixture famous for bringing specialty coffee to Ocean Beach."},
-        {"name": "Sprudge", "note": "Celebrated for the iconic Snowy Plover and Irish-inspired scratch baking."}
+        {
+          "name": "Eater SF",
+          "note": "Essential Sunset coffee fixture famous for bringing specialty coffee to Ocean Beach."
+        },
+        {
+          "name": "Sprudge",
+          "note": "Celebrated for the iconic Snowy Plover and Irish-inspired scratch baking."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "The Snowy Plover (espresso, Topo Chico, brown sugar whipped cream) and warm scones are an SF ritual."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "The Snowy Plover (espresso, Topo Chico, brown sugar whipped cream) and warm scones are an SF ritual."
+        }
       ]
     },
     "pros": [
@@ -150,7 +199,15 @@
       "Tiny original storefront with limited seating",
       "Long weekend lines before Ocean Beach walks"
     ],
-    "summary": "Steps from Ocean Beach, Andytown pairs house-roasted single origins and scratch Irish pastries with San Francisco's famous Snowy Plover."
+    "summary": "Steps from Ocean Beach, Andytown pairs house-roasted single origins and scratch Irish pastries with San Francisco's famous Snowy Plover.",
+    "live_enrichment": {
+      "datasf_registered": true,
+      "datasf_dba": "Andytown Coffee Roasters",
+      "registered_since": "2013-06-14",
+      "sf_district": "Sunset/Parkside",
+      "inspection_score": 100,
+      "inspection_date": "2019-06-13"
+    }
   },
   {
     "id": "the-wild-fox",
@@ -165,7 +222,11 @@
     "price": "$$$",
     "roaster_type": "Imported Japanese & Competition Roasters",
     "roast_profile": "Ultra-Light & Rare Competition Lots (Glitch, Koloro)",
-    "signature_drinks": ["Japanese Competition Pour-Over Flight", "Cup of Excellence Gesha", "Matcha & Chashu Sando"],
+    "signature_drinks": [
+      "Japanese Competition Pour-Over Flight",
+      "Cup of Excellence Gesha",
+      "Matcha & Chashu Sando"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -185,10 +246,16 @@
       "reddit_score": 92,
       "craft_score": 97,
       "editorial_sources": [
-        {"name": "Sprudge", "note": "Featured build-out importing beans weekly from Glitch and Koloro alongside Chef Tsubasa Onozaki's sandos."}
+        {
+          "name": "Sprudge",
+          "note": "Featured build-out importing beans weekly from Glitch and Koloro alongside Chef Tsubasa Onozaki's sandos."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/espresso", "quote": "Hardcore Japanese-inspired pour-over destination from the Spro Coffee Lab team."}
+        {
+          "sub": "r/espresso",
+          "quote": "Hardcore Japanese-inspired pour-over destination from the Spro Coffee Lab team."
+        }
       ]
     },
     "pros": [
@@ -215,7 +282,11 @@
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Bright Scandinavian-Inspired Light Roasts",
-    "signature_drinks": ["Almond-Macadamia Milk Latte", "Espresso Tonic", "Single-Origin Pour-Over"],
+    "signature_drinks": [
+      "Almond-Macadamia Milk Latte",
+      "Espresso Tonic",
+      "Single-Origin Pour-Over"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -235,11 +306,20 @@
       "reddit_score": 91,
       "craft_score": 95,
       "editorial_sources": [
-        {"name": "Eater SF", "note": "Cited by connoisseurs as a pinnacle of intentional, Scandinavian-clean SF coffee."},
-        {"name": "Sprudge", "note": "Praised for ethical direct sourcing, warm hospitality, and bright minimalist design."}
+        {
+          "name": "Eater SF",
+          "note": "Cited by connoisseurs as a pinnacle of intentional, Scandinavian-clean SF coffee."
+        },
+        {
+          "name": "Sprudge",
+          "note": "Praised for ethical direct sourcing, warm hospitality, and bright minimalist design."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/AskSF", "quote": "Refined espresso, house-made macadamia-almond milk, and standout espresso tonics."}
+        {
+          "sub": "r/AskSF",
+          "quote": "Refined espresso, house-made macadamia-almond milk, and standout espresso tonics."
+        }
       ]
     },
     "pros": [
@@ -259,14 +339,18 @@
     "branch": "Mission Dolores / Church St",
     "neighborhood": "Mission Dolores / Castro",
     "address": "500 Church St, San Francisco, CA 94114",
-    "lat": 37.7627760,
+    "lat": 37.762776,
     "lon": -122.4286683,
     "website": "https://www.sprocoffeelab.com",
     "hours": "Daily 7:30 AM – 4:00 PM",
     "price": "$$$",
     "roaster_type": "Multi-Roaster & Lab",
     "roast_profile": "Competition-Style Specialty & Botanical",
-    "signature_drinks": ["Cool Hunter (Elderflower Cold Brew)", "Clarified Espresso Mocktails", "Seasonal Flights"],
+    "signature_drinks": [
+      "Cool Hunter (Elderflower Cold Brew)",
+      "Clarified Espresso Mocktails",
+      "Seasonal Flights"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -286,10 +370,16 @@
       "reddit_score": 90,
       "craft_score": 96,
       "editorial_sources": [
-        {"name": "Sprudge", "note": "Merges competition-grade brewing equipment with cocktail-inspired botanical coffee creations."}
+        {
+          "name": "Sprudge",
+          "note": "Merges competition-grade brewing equipment with cocktail-inspired botanical coffee creations."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/AskSF", "quote": "Rich Lee's projects get major shoutouts from home-baristas for pushing creative barista methods."}
+        {
+          "sub": "r/AskSF",
+          "quote": "Rich Lee's projects get major shoutouts from home-baristas for pushing creative barista methods."
+        }
       ]
     },
     "pros": [
@@ -316,7 +406,12 @@
     "price": "$$",
     "roaster_type": "Multi-Roaster (AAPI Showcase)",
     "roast_profile": "Ultra-Light Fruit-Forward & Guest Roasters (e.g. Hydrangea)",
-    "signature_drinks": ["Thai Tea Cloud", "Guava Pillow", "Pandan Aerocano", "Korean Salted Bread"],
+    "signature_drinks": [
+      "Thai Tea Cloud",
+      "Guava Pillow",
+      "Pandan Aerocano",
+      "Korean Salted Bread"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": false,
@@ -336,10 +431,16 @@
       "reddit_score": 91,
       "craft_score": 92,
       "editorial_sources": [
-        {"name": "Local Culinary Guides", "note": "Celebrated for spotlighting AAPI roasters, signature Pandan Aerocanos, and Tano bakery items."}
+        {
+          "name": "Local Culinary Guides",
+          "note": "Celebrated for spotlighting AAPI roasters, signature Pandan Aerocanos, and Tano bakery items."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "Frequently noted for carrying hyped ultra-light roasters like Hydrangea plus creative cloud drinks."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Frequently noted for carrying hyped ultra-light roasters like Hydrangea plus creative cloud drinks."
+        }
       ]
     },
     "pros": [
@@ -366,7 +467,11 @@
     "price": "$$",
     "roaster_type": "Specialty Multi-Roaster",
     "roast_profile": "Balanced Single-Origin Espresso",
-    "signature_drinks": ["Lavender Latte", "Cardamom Rose Latte", "Single-Origin Cortado"],
+    "signature_drinks": [
+      "Lavender Latte",
+      "Cardamom Rose Latte",
+      "Single-Origin Cortado"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -386,10 +491,16 @@
       "reddit_score": 85,
       "craft_score": 88,
       "editorial_sources": [
-        {"name": "Tasting Table", "note": "Recognized on Fillmore St for floral house lattes and warm community energy."}
+        {
+          "name": "Tasting Table",
+          "note": "Recognized on Fillmore St for floral house lattes and warm community energy."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/AskSF", "quote": "Friendly baristas, reliable workspace vibe, and top-notch cardamom rose and lavender lattes."}
+        {
+          "sub": "r/AskSF",
+          "quote": "Friendly baristas, reliable workspace vibe, and top-notch cardamom rose and lavender lattes."
+        }
       ]
     },
     "pros": [
@@ -400,7 +511,13 @@
     "cons": [
       "Intimate interior can fill up fast on weekends"
     ],
-    "summary": "A warm Fillmore Street favorite earning 4.7★ Google and 4.6★ Yelp scores for cardamom rose lattes, single-origin espresso, and neighborly hospitality."
+    "summary": "A warm Fillmore Street favorite earning 4.7★ Google and 4.6★ Yelp scores for cardamom rose lattes, single-origin espresso, and neighborly hospitality.",
+    "live_enrichment": {
+      "datasf_registered": true,
+      "datasf_dba": "Compton's Coffee House",
+      "registered_since": "2020-11-09",
+      "sf_district": "Pacific Heights"
+    }
   },
   {
     "id": "pinhole-coffee",
@@ -415,7 +532,11 @@
     "price": "$$",
     "roaster_type": "Multi-Roaster",
     "roast_profile": "Rotating Local & West Coast Roasters",
-    "signature_drinks": ["Flat White", "Honey Lavender Latte", "Local Bakery Pastries"],
+    "signature_drinks": [
+      "Flat White",
+      "Honey Lavender Latte",
+      "Local Bakery Pastries"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -435,10 +556,16 @@
       "reddit_score": 86,
       "craft_score": 87,
       "editorial_sources": [
-        {"name": "Local SF Guides", "note": "Bernal Heights mainstay celebrated for colorful art-filled decor and rotating local roasters."}
+        {
+          "name": "Local SF Guides",
+          "note": "Bernal Heights mainstay celebrated for colorful art-filled decor and rotating local roasters."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "Super friendly staff, joyful whimsical interior, and great Cortland Ave neighborhood vibe."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Super friendly staff, joyful whimsical interior, and great Cortland Ave neighborhood vibe."
+        }
       ]
     },
     "pros": [
@@ -449,7 +576,11 @@
     "cons": [
       "Closes at 3:00 PM daily"
     ],
-    "summary": "Bernal Heights' colorful community hub pairing rotating West Coast roasters, velvety flat whites, and local art on Cortland Avenue."
+    "summary": "Bernal Heights' colorful community hub pairing rotating West Coast roasters, velvety flat whites, and local art on Cortland Avenue.",
+    "live_enrichment": {
+      "inspection_score": 100,
+      "inspection_date": "2018-12-26"
+    }
   },
   {
     "id": "sextant-coffee-roasters",
@@ -464,7 +595,11 @@
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Direct-Trade African & Central American Single Origins",
-    "signature_drinks": ["Wired Gandhi (Espresso Chai)", "Ethiopian Single-Origin Pour-Over", "Cold Brew"],
+    "signature_drinks": [
+      "Wired Gandhi (Espresso Chai)",
+      "Ethiopian Single-Origin Pour-Over",
+      "Cold Brew"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -484,10 +619,16 @@
       "reddit_score": 86,
       "craft_score": 90,
       "editorial_sources": [
-        {"name": "Local Roastery Guides", "note": "Black-owned SF roaster known for distinct Ethiopian single-origins and spacious SoMa loft."}
+        {
+          "name": "Local Roastery Guides",
+          "note": "Black-owned SF roaster known for distinct Ethiopian single-origins and spacious SoMa loft."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/AskSF", "quote": "Great remote-work seating in SoMa with standout African single-origin beans and the Wired Gandhi."}
+        {
+          "sub": "r/AskSF",
+          "quote": "Great remote-work seating in SoMa with standout African single-origin beans and the Wired Gandhi."
+        }
       ]
     },
     "pros": [
@@ -498,7 +639,15 @@
     "cons": [
       "Self-service ordering kiosks feel less personal to some visitors"
     ],
-    "summary": "A spacious SoMa roastery and workspace specializing in direct-trade Ethiopian beans, single-origin espresso, and the signature Wired Gandhi."
+    "summary": "A spacious SoMa roastery and workspace specializing in direct-trade Ethiopian beans, single-origin espresso, and the signature Wired Gandhi.",
+    "live_enrichment": {
+      "datasf_registered": true,
+      "datasf_dba": "Sextant Coffee Roaster",
+      "registered_since": "2014-04-23",
+      "sf_district": "South of Market",
+      "inspection_score": 96,
+      "inspection_date": "2019-05-13"
+    }
   },
   {
     "id": "home-coffee-roasters",
@@ -506,14 +655,18 @@
     "branch": "Sunset Original (Noriega)",
     "neighborhood": "Outer Sunset",
     "address": "1222 Noriega St, San Francisco, CA 94122",
-    "lat": 37.7544250,
+    "lat": 37.754425,
     "lon": -122.4770101,
     "website": "https://www.homecoffeesf.com",
     "hours": "Daily 7:30 AM – 4:00 PM",
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Medium-Light Sweet & Espresso-Friendly",
-    "signature_drinks": ["Rose Latte with Real Petals", "Birthday Cake Latte", "Charcoal Vanilla Latte"],
+    "signature_drinks": [
+      "Rose Latte with Real Petals",
+      "Birthday Cake Latte",
+      "Charcoal Vanilla Latte"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -533,10 +686,16 @@
       "reddit_score": 82,
       "craft_score": 84,
       "editorial_sources": [
-        {"name": "SF Neighborhood Guides", "note": "Famous for creative, photogenic specialty lattes and welcoming neighborhood warmth."}
+        {
+          "name": "SF Neighborhood Guides",
+          "note": "Famous for creative, photogenic specialty lattes and welcoming neighborhood warmth."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "Go-to spot for fun flavored lattes (Rose, Birthday Cake) and friendly service."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Go-to spot for fun flavored lattes (Rose, Birthday Cake) and friendly service."
+        }
       ]
     },
     "pros": [
@@ -556,13 +715,17 @@
     "neighborhood": "Mission District",
     "address": "3417 18th St, San Francisco, CA 94110",
     "lat": 37.7616909,
-    "lon": -122.4203750,
+    "lon": -122.420375,
     "website": "https://www.lineacaffe.com",
     "hours": "Daily 7:30 AM – 4:00 PM",
     "price": "$$",
     "roaster_type": "In-House Roaster (Potrero Roastery)",
     "roast_profile": "Sweetness-Forward Organic & Biodynamic",
-    "signature_drinks": ["Classic Cappuccino", "Salted Maple Latte", "Waffle & Espresso Pairing"],
+    "signature_drinks": [
+      "Classic Cappuccino",
+      "Salted Maple Latte",
+      "Waffle & Espresso Pairing"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -582,10 +745,16 @@
       "reddit_score": 93,
       "craft_score": 95,
       "editorial_sources": [
-        {"name": "Eater SF", "note": "Founded by Andrew Barnett; celebrated for remarkably dialed-in espresso and organic sourcing."}
+        {
+          "name": "Eater SF",
+          "note": "Founded by Andrew Barnett; celebrated for remarkably dialed-in espresso and organic sourcing."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "Consistently recommended for pulling some of the cleanest, most balanced espresso and microfoam in SF."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Consistently recommended for pulling some of the cleanest, most balanced espresso and microfoam in SF."
+        }
       ]
     },
     "pros": [
@@ -597,7 +766,13 @@
       "Mostly outdoor/parklet seating (chilly on foggy mornings)",
       "No Wi-Fi for remote working"
     ],
-    "summary": "Founded by SF coffee pioneer Andrew Barnett, Linea is revered by espresso purists on Reddit and Eater SF for dialed-in sweetness and velvety cappuccinos."
+    "summary": "Founded by SF coffee pioneer Andrew Barnett, Linea is revered by espresso purists on Reddit and Eater SF for dialed-in sweetness and velvety cappuccinos.",
+    "live_enrichment": {
+      "datasf_registered": true,
+      "datasf_dba": "Linea Caffe",
+      "registered_since": "2025-07-28",
+      "sf_district": "Mission"
+    }
   },
   {
     "id": "sightglass-soma",
@@ -612,7 +787,11 @@
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Balanced Classic & Single-Origin",
-    "signature_drinks": ["Owl's Howl Espresso", "Single-Origin Pour-Over", "Mezzanine Affogato"],
+    "signature_drinks": [
+      "Owl's Howl Espresso",
+      "Single-Origin Pour-Over",
+      "Mezzanine Affogato"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -632,11 +811,20 @@
       "reddit_score": 87,
       "craft_score": 90,
       "editorial_sources": [
-        {"name": "Sprudge", "note": "Quintessential two-story SoMa roastery cathedral with open timber and live roasting."},
-        {"name": "Time Out SF", "note": "Iconic sunlit mezzanine, affogato bar, and Owl's Howl espresso."}
+        {
+          "name": "Sprudge",
+          "note": "Quintessential two-story SoMa roastery cathedral with open timber and live roasting."
+        },
+        {
+          "name": "Time Out SF",
+          "note": "Iconic sunlit mezzanine, affogato bar, and Owl's Howl espresso."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "Stunning industrial architecture and great whole-bean roasts, though wooden benches aren't built for 6-hour workdays."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Stunning industrial architecture and great whole-bean roasts, though wooden benches aren't built for 6-hour workdays."
+        }
       ]
     },
     "pros": [
@@ -648,7 +836,13 @@
       "Hard wooden benches and high noise during peak hours",
       "Seating fills quickly mid-morning"
     ],
-    "summary": "A soaring two-story SoMa roastery landmark with live overhead roasting, an upstairs affogato bar, and over 5,700 Google & Yelp reviews."
+    "summary": "A soaring two-story SoMa roastery landmark with live overhead roasting, an upstairs affogato bar, and over 5,700 Google & Yelp reviews.",
+    "live_enrichment": {
+      "datasf_registered": true,
+      "datasf_dba": "Sightglass Coffee",
+      "registered_since": "2016-04-15",
+      "sf_district": "Financial District/South Beach"
+    }
   },
   {
     "id": "snowbird-coffee",
@@ -663,7 +857,11 @@
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Craft Medium-Light House Roasts",
-    "signature_drinks": ["Café Bombón", "The Spaniard", "Microfoam Cappuccino"],
+    "signature_drinks": [
+      "Café Bombón",
+      "The Spaniard",
+      "Microfoam Cappuccino"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -683,10 +881,16 @@
       "reddit_score": 86,
       "craft_score": 89,
       "editorial_sources": [
-        {"name": "Local Sunset Guides", "note": "Cult-favorite tiny walk-up bar by Golden Gate Park known for Café Bombón and house-roasted beans."}
+        {
+          "name": "Local Sunset Guides",
+          "note": "Cult-favorite tiny walk-up bar by Golden Gate Park known for Café Bombón and house-roasted beans."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/AskSF", "quote": "Amazing condensed-milk espresso drinks and dialed-in cappuccinos before entering Golden Gate Park."}
+        {
+          "sub": "r/AskSF",
+          "quote": "Amazing condensed-milk espresso drinks and dialed-in cappuccinos before entering Golden Gate Park."
+        }
       ]
     },
     "pros": [
@@ -712,7 +916,11 @@
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Small-Batch Direct Roasts",
-    "signature_drinks": ["Syphon Brew", "Single-Origin Pour-Over", "Dynamo Doughnut Pairing"],
+    "signature_drinks": [
+      "Syphon Brew",
+      "Single-Origin Pour-Over",
+      "Dynamo Doughnut Pairing"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -732,10 +940,16 @@
       "reddit_score": 83,
       "craft_score": 88,
       "editorial_sources": [
-        {"name": "SF Coffee Guides", "note": "Reclaimed-wood Upper Haight roastery offering syphon brews and vintage roasting right off Golden Gate Park."}
+        {
+          "name": "SF Coffee Guides",
+          "note": "Reclaimed-wood Upper Haight roastery offering syphon brews and vintage roasting right off Golden Gate Park."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "Great Upper Haight stop by Stanyan St with live roasting and Dynamo doughnuts on weekends."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Great Upper Haight stop by Stanyan St with live roasting and Dynamo doughnuts on weekends."
+        }
       ]
     },
     "pros": [
@@ -746,7 +960,11 @@
     "cons": [
       "Gets packed on weekend mornings"
     ],
-    "summary": "An airy, reclaimed-wood Upper Haight roastery on the edge of Golden Gate Park, pouring syphon brews alongside vintage roasting."
+    "summary": "An airy, reclaimed-wood Upper Haight roastery on the edge of Golden Gate Park, pouring syphon brews alongside vintage roasting.",
+    "live_enrichment": {
+      "inspection_score": 88,
+      "inspection_date": "2019-05-09"
+    }
   },
   {
     "id": "four-barrel-mission",
@@ -761,7 +979,11 @@
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Rich, Nutty, Classic SF Third-Wave",
-    "signature_drinks": ["Friendo Blendo Espresso", "Cold Brew", "Slow-Bar Pour-Over"],
+    "signature_drinks": [
+      "Friendo Blendo Espresso",
+      "Cold Brew",
+      "Slow-Bar Pour-Over"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -781,10 +1003,16 @@
       "reddit_score": 85,
       "craft_score": 90,
       "editorial_sources": [
-        {"name": "SF Coffee Guides", "note": "Iconic Valencia St roastery with a vintage German Probat roaster and communal timber tables."}
+        {
+          "name": "SF Coffee Guides",
+          "note": "Iconic Valencia St roastery with a vintage German Probat roaster and communal timber tables."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "Long-standing staple for whole-bean fruit-forward roasts and bold, nutty Mission espresso."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Long-standing staple for whole-bean fruit-forward roasts and bold, nutty Mission espresso."
+        }
       ]
     },
     "pros": [
@@ -796,7 +1024,11 @@
       "No Wi-Fi (intentionally social atmosphere)",
       "Often packed during peak Mission hours"
     ],
-    "summary": "A bustling Valencia Street institution with a vintage Probat roaster, bold Friendo Blendo espresso, and vibrant communal energy."
+    "summary": "A bustling Valencia Street institution with a vintage Probat roaster, bold Friendo Blendo espresso, and vibrant communal energy.",
+    "live_enrichment": {
+      "inspection_score": 98,
+      "inspection_date": "2019-05-23"
+    }
   },
   {
     "id": "wrecking-ball-cow-hollow",
@@ -811,7 +1043,11 @@
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Third-Wave Specialty & Direct Trade",
-    "signature_drinks": ["Pillow Fight Espresso", "Single-Origin Pour-Over", "Iced Americano"],
+    "signature_drinks": [
+      "Pillow Fight Espresso",
+      "Single-Origin Pour-Over",
+      "Iced Americano"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -831,10 +1067,16 @@
       "reddit_score": 84,
       "craft_score": 91,
       "editorial_sources": [
-        {"name": "Sprudge", "note": "Co-founded by Trish Rothgeb (who coined 'third-wave coffee'); famous for pineapple wallpaper and uncompromising quality."}
+        {
+          "name": "Sprudge",
+          "note": "Co-founded by Trish Rothgeb (who coined 'third-wave coffee'); famous for pineapple wallpaper and uncompromising quality."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/espresso", "quote": "Historic specialty coffee pedigree on Union St with crisp single-origin shots."}
+        {
+          "sub": "r/espresso",
+          "quote": "Historic specialty coffee pedigree on Union St with crisp single-origin shots."
+        }
       ]
     },
     "pros": [
@@ -860,7 +1102,11 @@
     "price": "$$",
     "roaster_type": "In-House Roaster",
     "roast_profile": "Pioneering Bright West Coast Light Roast",
-    "signature_drinks": ["Gibraltar", "Single-Origin Pour-Over", "Seasonal Cold Brew"],
+    "signature_drinks": [
+      "Gibraltar",
+      "Single-Origin Pour-Over",
+      "Seasonal Cold Brew"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -880,11 +1126,20 @@
       "reddit_score": 86,
       "craft_score": 92,
       "editorial_sources": [
-        {"name": "Sprudge", "note": "Seminal woman-owned 2005 SF third-wave pioneer, also recently expanded to FiDi."},
-        {"name": "Eater SF", "note": "Praised by coffee purists for bright light-roast single origins and ethical sourcing."}
+        {
+          "name": "Sprudge",
+          "note": "Seminal woman-owned 2005 SF third-wave pioneer, also recently expanded to FiDi."
+        },
+        {
+          "name": "Eater SF",
+          "note": "Praised by coffee purists for bright light-roast single origins and ethical sourcing."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "A foundational SF coffee church — amazing pour-overs and Gibraltars, though no Wi-Fi for remote work."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "A foundational SF coffee church — amazing pour-overs and Gibraltars, though no Wi-Fi for remote work."
+        }
       ]
     },
     "pros": [
@@ -896,7 +1151,11 @@
       "No Wi-Fi and strict laptop-plug limits (hurts Yelp score among remote workers)",
       "Loud and crowded on weekend mornings"
     ],
-    "summary": "San Francisco's pioneering 2005 third-wave icon on Valencia St, revered by purists for light-roast pour-overs and vibrant social energy."
+    "summary": "San Francisco's pioneering 2005 third-wave icon on Valencia St, revered by purists for light-roast pour-overs and vibrant social energy.",
+    "live_enrichment": {
+      "inspection_score": 96,
+      "inspection_date": "2019-04-10"
+    }
   },
   {
     "id": "equator-soma",
@@ -911,7 +1170,11 @@
     "price": "$$",
     "roaster_type": "In-House Bay Area Roaster",
     "roast_profile": "Certified B-Corp Sustainable Specialty",
-    "signature_drinks": ["Shakerato", "Tigerwalk Espresso", "Single-Origin Drip"],
+    "signature_drinks": [
+      "Shakerato",
+      "Tigerwalk Espresso",
+      "Single-Origin Drip"
+    ],
     "amenities": {
       "wifi": true,
       "laptop_friendly": true,
@@ -931,10 +1194,16 @@
       "reddit_score": 82,
       "craft_score": 87,
       "editorial_sources": [
-        {"name": "Sprudge", "note": "Award-winning Bay Area B-Corp roaster also running the landmark Round House Cafe at the Golden Gate Bridge."}
+        {
+          "name": "Sprudge",
+          "note": "Award-winning Bay Area B-Corp roaster also running the landmark Round House Cafe at the Golden Gate Bridge."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/AskSF", "quote": "Consistent, clean downtown espresso and reliable seating near 2nd & Howard."}
+        {
+          "sub": "r/AskSF",
+          "quote": "Consistent, clean downtown espresso and reliable seating near 2nd & Howard."
+        }
       ]
     },
     "pros": [
@@ -945,7 +1214,13 @@
     "cons": [
       "Weekday downtown office hours"
     ],
-    "summary": "A celebrated Bay Area B-Corp roaster serving smooth Tigerwalk espresso and Shakeratos in a bright, laptop-friendly SoMa hub."
+    "summary": "A celebrated Bay Area B-Corp roaster serving smooth Tigerwalk espresso and Shakeratos in a bright, laptop-friendly SoMa hub.",
+    "live_enrichment": {
+      "datasf_registered": true,
+      "datasf_dba": "Equator Coffees",
+      "registered_since": "2017-08-01",
+      "sf_district": "Financial District/South Beach"
+    }
   },
   {
     "id": "caffe-trieste",
@@ -960,7 +1235,11 @@
     "price": "$",
     "roaster_type": "Historic Italian-Style Roaster",
     "roast_profile": "Traditional Dark Italian Roast",
-    "signature_drinks": ["Classic Italian Cappuccino", "Espresso Romano", "Saturday Live Opera"],
+    "signature_drinks": [
+      "Classic Italian Cappuccino",
+      "Espresso Romano",
+      "Saturday Live Opera"
+    ],
     "amenities": {
       "wifi": false,
       "laptop_friendly": false,
@@ -980,10 +1259,16 @@
       "reddit_score": 84,
       "craft_score": 78,
       "editorial_sources": [
-        {"name": "SF Heritage & Local Guides", "note": "First espresso house on the West Coast (1956); Beat Generation hangout with live Saturday opera."}
+        {
+          "name": "SF Heritage & Local Guides",
+          "note": "First espresso house on the West Coast (1956); Beat Generation hangout with live Saturday opera."
+        }
       ],
       "reddit_mentions": [
-        {"sub": "r/sanfrancisco", "quote": "Go for the living North Beach Beat history, Saturday opera, and classic old-school Italian espresso."}
+        {
+          "sub": "r/sanfrancisco",
+          "quote": "Go for the living North Beach Beat history, Saturday opera, and classic old-school Italian espresso."
+        }
       ]
     },
     "pros": [
@@ -995,6 +1280,14 @@
       "Traditional dark roast rather than modern third-wave light roast",
       "Cash-friendly / old-school service vibe"
     ],
-    "summary": "Established in 1956 as the West Coast's first espresso house, Caffe Trieste offers living Beat poetry history, North Beach charm, and Saturday opera."
+    "summary": "Established in 1956 as the West Coast's first espresso house, Caffe Trieste offers living Beat poetry history, North Beach charm, and Saturday opera.",
+    "live_enrichment": {
+      "datasf_registered": true,
+      "datasf_dba": "Caffe Trieste",
+      "registered_since": "1991-01-01",
+      "sf_district": "North Beach",
+      "inspection_score": 94,
+      "inspection_date": "2019-05-13"
+    }
   }
 ]

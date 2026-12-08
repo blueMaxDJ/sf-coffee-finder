@@ -104,6 +104,18 @@ async def handle_index(_request: web.Request) -> web.FileResponse:
     return web.FileResponse(STATIC_DIR / "index.html")
 
 
+async def handle_static_css(_request: web.Request) -> web.FileResponse:
+    return web.FileResponse(STATIC_DIR / "styles.css")
+
+
+async def handle_static_js(_request: web.Request) -> web.FileResponse:
+    return web.FileResponse(STATIC_DIR / "app.js")
+
+
+async def handle_shops_json(_request: web.Request) -> web.FileResponse:
+    return web.FileResponse(DATA_PATH)
+
+
 async def handle_health(request: web.Request) -> web.Response:
     state = request.app[STATE_KEY]
     return web.json_response({
@@ -311,6 +323,9 @@ def create_app(run_startup_sync: bool = True) -> web.Application:
     app.on_cleanup.append(on_cleanup)
 
     app.router.add_get("/", handle_index)
+    app.router.add_get("/styles.css", handle_static_css)
+    app.router.add_get("/app.js", handle_static_js)
+    app.router.add_get("/data/shops.json", handle_shops_json)
     app.router.add_get("/api/health", handle_health)
     app.router.add_get("/api/shops", handle_get_shops)
     app.router.add_post("/api/rank", handle_rank_shops)

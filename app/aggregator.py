@@ -169,6 +169,11 @@ async def enrich_with_datasf(
         live = dict(shop.get("live_enrichment") or {})
 
         biz = biz_by_street.get(st)
+        if biz:
+            dba_words = {w for w in _normalize_text(biz.get("dba_name", "")).split() if len(w) >= 3}
+            shop_words = {w for w in norm_name.split() if len(w) >= 3} - {"the", "coffee", "coffees", "caffe", "cafe", "roasters", "house", "lab"}
+            if shop_words and not (dba_words & shop_words):
+                biz = None
         if not biz and len(norm_name) >= 6:
             # Only allow name fallback when zip code also matches (prevents cross-branch / partial matches)
             zip_match = re.search(r"\b(941\d{2})\b", shop.get("address", ""))

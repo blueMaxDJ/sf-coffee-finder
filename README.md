@@ -2,6 +2,8 @@
 
 An interactive web app that finds and ranks the best coffee shops in San Francisco by combining reviews and signals from **Google**, **Yelp**, **editorial guides** (Eater SF, Sprudge, The Bold Italic), **Reddit** (`r/AskSF`, `r/sanfrancisco`, `r/espresso`), **SF Open Data (DataSF)**, **OpenStreetMap Nominatim**, and live **Open-Meteo** SF weather pairings.
 
+Live Static Site: **https://bluemaxdj.github.io/sf-coffee-finder/**
+
 ## Features
 - **Multi-Source Ranking Engine (`app/ranking.py`)**: Computes a transparent 0–100 **SF Brew Index** using Bayesian volume-damped Google & Yelp scores, editorial acclaim, Reddit buzz, and specialty craft signals.
 - **Interactive Ranking Modes & Custom Sliders**: Switch between *Balanced Index*, *Coffee Purist*, *Crowd Favorites*, *Laptop & Study*, and *Hidden Gems*, or drag custom sliders for each source weight.

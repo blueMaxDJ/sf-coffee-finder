@@ -62,6 +62,12 @@ class TestServerAPI(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(r_idx.status, 200)
             text = await r_idx.text()
             self.assertIn("SF Brew Index", text)
+            self.assertIn("./styles.css", text)
+            self.assertIn("./app.js", text)
+
+            self.assertEqual((await client.get("/styles.css")).status, 200)
+            self.assertEqual((await client.get("/app.js")).status, 200)
+            self.assertEqual((await client.get("/data/shops.json")).status, 200)
 
             r_health = await client.get("/api/health")
             self.assertEqual(r_health.status, 200)
