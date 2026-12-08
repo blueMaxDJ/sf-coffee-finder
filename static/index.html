@@ -136,7 +136,7 @@
     <aside class="map-column">
       <div class="map-card">
         <div class="map-toolbar">
-          <span class="map-title">San Francisco Coffee Map</span>
+          <span class="map-title">San Francisco Coffee Map (OpenStreetMap)</span>
           <div class="map-zoom-btns">
             <button class="zoom-chip" data-center="37.772,-122.442,12" type="button">All SF</button>
             <button class="zoom-chip" data-center="37.761,-122.421,14" type="button">Mission</button>
@@ -187,10 +187,10 @@
       <button class="modal-close" id="close-sources-btn" type="button" aria-label="Close data sources">✕</button>
       <h2 id="sources-title">Data Sources &amp; Live API Connectors</h2>
       <p class="modal-desc">
-        SF Brew Index combines a verified multi-source baseline with live public APIs (SF Open Data &amp; Open-Meteo). Optionally add Yelp Fusion or Google Places keys for live star-count refreshes in this session.
+        SF Brew Index runs on OpenStreetMap + Open-Meteo + our verified multi-source SF review dataset with zero API keys required. When running the optional Python backend, you can also attach Yelp Fusion or Google Places keys below.
       </p>
       <div id="sources-telemetry" class="sources-telemetry"></div>
-      <form id="keys-form" class="keys-form">
+      <form id="keys-form" class="keys-form hidden">
         <label>
           <span>Yelp Fusion API Key (optional)</span>
           <input id="yelp-key-input" type="password" placeholder="Paste YELP_API_KEY to enable live Yelp sync" autocomplete="off" />

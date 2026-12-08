@@ -336,8 +336,8 @@
       return;
     }
     const map = L.map("sf-map", { zoomControl: true }).setView([37.772, -122.442], 12);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
     state.map = map;
@@ -537,6 +537,7 @@
     const sig = shop.signals || {};
     const live = shop.live_enrichment || {};
     const gMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name + " " + shop.address)}`;
+    const osmUrl = `https://www.openstreetmap.org/?mlat=${encodeURIComponent(shop.lat)}&mlon=${encodeURIComponent(shop.lon)}#map=17/${encodeURIComponent(shop.lat)}/${encodeURIComponent(shop.lon)}`;
     const yelpUrl = `https://www.yelp.com/search?find_desc=${encodeURIComponent(shop.name)}&find_loc=${encodeURIComponent("San Francisco, CA")}`;
 
     const bars = [
@@ -607,8 +608,9 @@
       </div>
 
       <div class="detail-links">
-        <a class="btn btn-primary" href="${gMapsUrl}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
-        <a class="btn btn-ghost" href="${yelpUrl}" target="_blank" rel="noopener">View on Yelp ↗</a>
+        <a class="btn btn-primary" href="${osmUrl}" target="_blank" rel="noopener">OpenStreetMap ↗</a>
+        <a class="btn btn-ghost" href="${gMapsUrl}" target="_blank" rel="noopener">Google Maps ↗</a>
+        <a class="btn btn-ghost" href="${yelpUrl}" target="_blank" rel="noopener">Yelp ↗</a>
         ${shop.website ? `<a class="btn btn-ghost" href="${esc(shop.website)}" target="_blank" rel="noopener">Official Website ↗</a>` : ""}
         ${shop.website && !state.staticMode ? `<button id="probe-site-btn" class="btn btn-ghost" type="button">🔍 Probe Live Website</button>` : ""}
       </div>
@@ -785,9 +787,9 @@
             latency_ms: state.weather.latency_ms,
           },
           {
-            source: "OpenStreetMap Nominatim",
+            source: "OpenStreetMap Tiles & Nominatim",
             status: "ok",
-            detail: "Live browser-side SF cafe discovery enabled",
+            detail: "OpenStreetMap basemap & live SF cafe discovery active (no API key required)",
             latency_ms: 0,
           },
           {
@@ -797,9 +799,9 @@
             latency_ms: 0,
           },
           {
-            source: "Yelp / Google Live Keys",
-            status: "standby",
-            detail: "Static GitHub Pages hosting uses the researched multi-source baseline (run Python backend for server-side API keys).",
+            source: "Multi-Source Review Dataset",
+            status: "ok",
+            detail: "Verified Google, Yelp, Eater SF, Sprudge & Reddit scores loaded (no API key required)",
             latency_ms: 0,
           },
         ],
